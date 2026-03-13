@@ -47,7 +47,7 @@ export default function SheetPage() {
       .filter((d) => !filterBidang || d.bidang === filterBidang);
   }, [docs, kategori, search, filterStatus, filterBidang]);
 
-  const bidangOptions = [...new Set(docs.filter((d) => d.kategori === kategori).map((d) => d.bidang))];
+  const bidangOptions = Array.from(new Set(docs.filter((d) => d.kategori === kategori).map((d) => d.bidang)));
 
   async function handleDelete(id: string) {
     if (!confirm("Hapus dokumen ini? Tindakan tidak bisa dibatalkan.")) return;

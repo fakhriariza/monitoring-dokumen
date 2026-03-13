@@ -1,0 +1,15 @@
+// firestore.rules
+// Upload file ini ke Firebase Console > Firestore > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /dokumen/{docId} {
+      // Semua orang bisa baca (view public)
+      allow read: if true;
+
+      // Hanya admin (user yang terautentikasi) yang bisa write
+      allow create, update, delete: if request.auth != null;
+    }
+  }
+}
